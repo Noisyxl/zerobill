@@ -5,14 +5,14 @@ const CHECKED = "28 November 2026";
 const TAGS = {oss:"Open source", free:"Free tier", local:"Runs local", key:"Bring a key"};
 const GROUPS = [
   {name:"Build", note:"Agents, models, APIs and compute for people who ship software.", ids:["claude-code","openai","opus","agents","skills","gpu"]},
-  {name:"Create", note:"Chat and image tools with a real free path.", ids:["chatgpt","image"]},
-  {name:"Study", note:"Courses, books and study tools that cost nothing.", ids:["learn","university","study"]}
+  {name:"Create", note:"Chat and image tools with a real free path.", ids:["chatgpt","midjourney"]},
+  {name:"Study", note:"Courses, books and study tools that cost nothing.", ids:["courses","college","study"]}
 ];
 
 const setup = i => `Install ${i.n} from ${i.u} on this machine. Read the official install docs first and show me each command before you run it. Then run a small smoke test and tell me what worked.`;
 const R = (n,u,k,t,d,r,w) => ({n,u,k,t,d,r,w});
 
-const ART = {"claude-code":"term", openai:"pass", opus:"chip", agents:"doc", skills:"doc", gpu:"pass", chatgpt:"chat", image:"frame", learn:"book", university:"book", study:"book"};
+const ART = {"claude-code":"term", openai:"pass", opus:"chip", agents:"doc", skills:"doc", gpu:"pass", chatgpt:"chat", midjourney:"frame", courses:"book", college:"book", study:"book"};
 const BY = {"Dive into Deep Learning":"Zhang, Lipton, Li, Smola","Understanding Deep Learning":"Simon J.D. Prince","Deep Learning":"Goodfellow, Bengio, Courville","Neural Networks: Zero to Hero":"Andrej Karpathy","nanoGPT":"Andrej Karpathy","nanochat":"Andrej Karpathy","LLMs from scratch":"Sebastian Raschka","Practical Deep Learning":"fast.ai","Anthropic courses":"Anthropic","Prompt engineering interactive tutorial":"Anthropic","Anthropic Academy":"Anthropic","Building effective agents":"Anthropic","12-factor agents":"HumanLayer","Hugging Face Learn":"Hugging Face","LLM Course":"Maxime Labonne","Generative AI for Beginners":"Microsoft","AI Agents for Beginners":"Microsoft","Prompt Engineering Guide":"DAIR.AI","Stanford CS224N":"Stanford","Google ML Crash Course":"Google","3Blue1Brown: Neural networks":"Grant Sanderson","MIT OpenCourseWare":"MIT","CS50":"Harvard","CS50 AI":"Harvard","The Missing Semester":"MIT","CS 61A":"UC Berkeley","OSSU Computer Science":"Open Source Society","Stanford Online free courses":"Stanford","Open Yale Courses":"Yale","Full Stack Open":"University of Helsinki","Elements of AI":"University of Helsinki","Kaggle Learn":"Kaggle","NotebookLM":"Google","OpenStax":"Rice University"};
 const READING_MAP = [
   ["Intuition","See how the models work before you touch code.",["3Blue1Brown: Neural networks","Google ML Crash Course","Building effective agents"]],
@@ -43,7 +43,7 @@ const DIRS = [
   R("Tabby","https://github.com/TabbyML/tabby","Completion server",["oss","local"],"Self-hosted code completion server for a team.","GitHub Copilot","Needs a GPU to feel fast."),
   R("llama.vscode","https://github.com/ggml-org/llama.vscode","Editor extension",["oss","local"],"VS Code completions from a local llama.cpp server. No account.","Copilot completions","You run and update the llama.cpp server yourself.")
  ]},
- {id:"openai", post:"fu*ck openai api bills", title:"Every free LLM API",
+ {id:"openai", post:"fu*ck openai api bills", title:"Every free alternative to the OpenAI API",
   blurb:"Hosted APIs with a free tier, plus the tools that route between them. Most speak the OpenAI format, so switching is a base URL and a key.",
   prompt:i=>`My app calls the OpenAI API. Switch it to ${i.n} (${i.u}). Read the provider docs for the current base URL, free models and rate limits. Keep the OpenAI-compatible client if possible, add a retry on HTTP 429 and a second provider as fallback.`,
   items:[
@@ -60,7 +60,7 @@ const DIRS = [
   R("LiteLLM","https://github.com/BerriAI/litellm","Router",["oss","local"],"Proxy that puts every provider behind one OpenAI-format endpoint, with fallbacks and budgets.","Lock-in to one paid provider","You host it yourself."),
   R("free-llm-api-resources","https://github.com/cheahjs/free-llm-api-resources","List",["oss"],"Community list of free LLM API tiers and their limits.","Guessing which tiers still exist","Community maintained. Confirm against provider docs.")
  ]},
- {id:"opus", post:"fu*ck opus 5.5", title:"Every open model worth running",
+ {id:"opus", post:"fu*ck opus 5.5", title:"Every open model you can run instead of Opus",
   blurb:"Open-weight model families that people use for coding agents, and the programs that run them on your own hardware.",
   note:"Vendor benchmark scores are self-reported. Test a model on your own tasks before you switch.",
   prompt:i=>i.k==="Model family"
@@ -138,7 +138,7 @@ const DIRS = [
   R("Vast.ai","https://vast.ai","Cheap rental",[],"A marketplace of rented GPUs, usually the lowest hourly prices.","A cloud GPU at list price","Hosts are third parties. Do not put secrets on them."),
   R("RunPod","https://www.runpod.io","Cheap rental",[],"On-demand and serverless GPUs with templates for common model servers.","A cloud GPU at list price","Paid by the hour. Stop the pod when you finish.")
  ]},
- {id:"chatgpt", post:"fu*ck ai subscriptions", title:"Every free AI chat app",
+ {id:"chatgpt", post:"fu*ck ai subscriptions", title:"Every free alternative to ChatGPT Plus",
   blurb:"Chat apps you can use today without a subscription. Free tiers of the big labs, plus apps built on open models.",
   prompt:i=>`I pay for an AI chat subscription. Compare what I actually use it for against the free tier of ${i.n} (${i.u}). Ask me five questions about my usage first, then tell me whether I can cancel.`,
   items:[
@@ -154,7 +154,7 @@ const DIRS = [
   R("Perplexity","https://www.perplexity.ai","Search",["free"],"Answer engine with sources. The free tier covers basic searches.","A paid research assistant","Deeper research modes are limited on free."),
   R("Arena","https://arena.ai","Compare",["free"],"Side-by-side chat with many models, including new ones.","Paying for several subscriptions to compare","Conversations may be published for research. Do not paste private data.")
  ]},
- {id:"image", post:"fu*ck midjourney", title:"Every free way to generate images",
+ {id:"midjourney", post:"fu*ck midjourney", title:"Every free alternative to Midjourney",
   blurb:"Open image models, the apps that run them locally and hosted generators with a free allowance.",
   prompt:i=>`Help me set up ${i.n} (${i.u}). Check my GPU and VRAM first, read the official install docs, show me each command before you run it and generate one test image.`,
   items:[
@@ -169,7 +169,7 @@ const DIRS = [
   R("Leonardo","https://leonardo.ai","Hosted",["free"],"Hosted image app with a daily free allotment.","A paid image plan","Confirm the current allotment on the site."),
   R("Bing Image Creator","https://www.bing.com/images/create","Hosted",["free"],"Microsoft's free image generator.","A paid image plan","Slower when you run out of fast credits.")
  ]},
- {id:"learn", post:"fu*ck paid ai courses", title:"Every free book and course on building with AI",
+ {id:"courses", post:"fu*ck paid ai courses", title:"Every free book and course on building with AI",
   blurb:"From first prompt to training a model. Free to read or watch, from the people who built the field.",
   prompt:i=>`I am working through ${i.n} (${i.u}). Build me a four-week study plan with one small project per week, and quiz me after each section.`,
   items:[
@@ -195,7 +195,7 @@ const DIRS = [
   R("Google ML Crash Course","https://developers.google.com/machine-learning/crash-course","Course",["free"],"Google's short practical introduction to machine learning.","A paid intro course","Covers basics only."),
   R("3Blue1Brown: Neural networks","https://www.3blue1brown.com/topics/neural-networks","Course",["free"],"The visual explanation of how networks and transformers work.","A paid intro course","Intuition, not code.")
  ]},
- {id:"university", post:"fu*ck college", title:"Every free university-grade course",
+ {id:"college", post:"fu*ck college", title:"Every free alternative to college",
   blurb:"Full courses from MIT, Harvard, Stanford and Berkeley, plus the open curricula that order them into a degree.",
   prompt:i=>`I want to finish ${i.n} (${i.u}). Ask how many hours a week I have, then write a week-by-week schedule and a checklist. After each unit, quiz me with five questions and explain what I got wrong.`,
   items:[

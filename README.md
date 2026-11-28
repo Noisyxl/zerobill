@@ -7,7 +7,7 @@ An independent directory of free and open stand-ins for paid AI tools, courses a
 - `index.html` page shell and styles
 - `data.js` all content: directories, guides, learning paths, glossary. Edit this to add rows.
 - `art.js` illustrations and book covers, drawn in code
-- `app.js` router, 3D stage, tools
+- `app.js` router (real paths such as `/claude-code`), 3D stage, tools
 - `vercel.json` sends clean URLs such as `/claude-code` to the app
 
 ## Deploy on Vercel

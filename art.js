@@ -92,7 +92,7 @@ const A={
  spec(i,x,p){const bg="#fffdf8",fg="#17130e";return {bg,fg,svg:`<text x="150" y="112" font-size="120" fill="var(--accent)" opacity=".16" text-anchor="middle" class="s">§</text>`+tx(14,24,8,fg,"AGENTS.md",.5)+r(14,34,70,9,fg,2)+["## Commands","## Layout","## Rules"].map((h,n)=>tx(14,62+n*28,8.5,"var(--accent)",h,1,600)+r(14,68+n*28,[120,98,132][n],4,fg,2,.26)+r(14,76+n*28,[84,110,72][n],4,fg,2,.18)).join("")};}
 };
 const KIND={"Terminal agent":"term","Editor extension":"editor","Editor":"editor","Completion server":"ghost","Desktop agent":"chat","Autonomous agent":"browser","Router":"route","Inference":"key","List":"list","Model family":"chip","Model files":"stack","Runner":"rack","Chat UI":"chat","Framework":"graph","Builder":"flow","Skills":"skill","Reference":"readme","Cookbook":"notebook","MCP":"json","Workflow":"flow","Standard":"spec","Free notebook":"notebook","Free hosting":"browser","Credits":"key","Free dev box":"editor","Free server":"rack","Cheap rental":"gpu","Chat app":"chat","Playground":"editor","Search":"browser","Compare":"chat"};
-function artFor(i,force){const x=hsh(i.n),p=cloth(i),k=force||(i.dir&&i.dir.id==="image"?"picture":KIND[i.k]||"readme");const a=A[k](i,x,p);
+function artFor(i,force){const x=hsh(i.n),p=cloth(i),k=force||(i.dir&&i.dir.id==="midjourney"?"picture":KIND[i.k]||"readme");const a=A[k](i,x,p);
   return {...a,html:`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a.svg}</svg>`};}
 
 /* ---------- book covers ---------- */

@@ -17,7 +17,8 @@ const TOOLS = [
   {id:"tool-stack", t:"Stack builder", d:"Answer three questions and get an agent, a model route and a runner."},
   {id:"tool-post", t:"Post writer", d:"Short post variants for any page on this site, ready to copy."}
 ];
-const NAV = [["directory","Directory"],["guides","Guides"],["learn-paths","Learn"],["tools","Tools"],["glossary","Glossary"]];
+const NAV = [["claude-code","Claude Code"],["openai","OpenAI"],["opus","Opus"],["chatgpt","ChatGPT"],["midjourney","Midjourney"],["college","College"],["all","All free"],["guides","Guides"],["tools","Tools"]];
+const ALIASES = {directory:"all","learn-paths":"paths",university:"college",learn:"courses",image:"midjourney"};
 
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),1500); }
 async function copy(text,msg){ try{ await navigator.clipboard.writeText(text); toast(msg||"Copied"); }catch(e){ toast("Copy blocked. Select the text and copy it."); } }
@@ -112,28 +113,28 @@ const postFor=d=>`${d.post}\n\n${SITE}/${d.id}\n\nsave rn`;
 
 /* ---------- views ---------- */
 function home(){
-  const feat=[...DIRS.find(d=>d.id==="learn").items,...DIRS.find(d=>d.id==="university").items];
+  const feat=[...DIRS.find(d=>d.id==="courses").items,...DIRS.find(d=>d.id==="college").items];
   return `<div class="wrap"><div class="hero1">
     <h1>The AI stack you were about to pay for, free.</h1>
     <p class="lede">${ALL.length} open tools, free tiers, courses and books that stand in for paid AI products. Every row is a real link, with the catch written next to it.</p>
-    <div class="acts" style="margin-top:30px"><a class="btn go big" href="#directory">Browse the directory</a><a class="btn big" href="#guide-zero-dollar-agent">Run a coding agent for $0</a></div>
+    <div class="acts" style="margin-top:30px"><a class="btn go big" href="#all">See everything free</a><a class="btn big" href="#guide-zero-dollar-agent">Run a coding agent for $0</a></div>
   </div></div>
   ${stageHTML(feat,"book","home",true)}
   <div class="wrap">
   <div class="stats"><div><b>${ALL.length}</b><span>rows in the directory</span></div><div><b>${DIRS.length}</b><span>directories</span></div><div><b>${GUIDES.length}</b><span>written guides</span></div><div><b>${PATHS.length}</b><span>learning paths</span></div></div>
   </div>
-  <section class="sec"><div class="wrap"><div class="sechead"><div><h2>Directory</h2><p>Each page answers one question: what can I use instead, for free?</p></div><a class="more" href="#directory">All ${DIRS.length} directories</a></div>
-    ${dirLinks(["claude-code","openai","opus","university","study"])}</div></section>
+  <section class="sec"><div class="wrap"><div class="sechead"><div><h2>Stop paying for these</h2><p>Each page answers one question: what can I use instead, for free?</p></div><a class="more" href="#all">All ${DIRS.length} pages</a></div>
+    ${dirLinks(["claude-code","openai","opus","chatgpt","college"])}</div></section>
   <section class="sec"><div class="wrap"><div class="sechead"><div><h2>Guides</h2><p>Short, practical and written to be followed with a terminal open.</p></div><a class="more" href="#guides">All guides</a></div>
     <div class="gcards">${GUIDES.slice(0,6).map(g=>gcard("#guide-"+g.id,g.id,g.title,g.group+" / "+g.time,g.sum)).join("")}</div></div></div></section>
-  <section class="sec"><div class="wrap"><div class="sechead"><div><h2>Learning paths</h2><p>Ordered checklists built from free material. Your progress stays in this browser.</p></div><a class="more" href="#learn-paths">All paths</a></div>
+  <section class="sec"><div class="wrap"><div class="sechead"><div><h2>Learning paths</h2><p>Ordered checklists built from free material. Your progress stays in this browser.</p></div><a class="more" href="#paths">All paths</a></div>
     <div class="cols">${PATHS.map(p=>{const pc=Math.round(p.steps.filter((s,i)=>done.has(p.id+":"+i)).length/p.steps.length*100);return `<a class="tile ill" href="#path-${p.id}"><span class="ring" style="--p:${pc}"><span>${pc}%</span></span><span><span class="meta">${esc(p.weeks)}</span><h3>${esc(p.title)}</h3><p>${esc(p.who)}</p></span></a>`;}).join("")}</div></div></section>
   <section class="sec"><div class="wrap"><div class="sechead"><div><h2>Tools</h2><p>Small calculators that run in your browser.</p></div><a class="more" href="#tools">All tools</a></div>
     <div class="gcards g4">${TOOLS.map(t=>gcard("#"+t.id,t.id,t.t,"",t.d)).join("")}</div></div></section>`;
 }
 function directory(){
-  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#home">${SITE}</a> / directory</p>
-    <h1 class="sm">Directory <span class="num">(${ALL.length})</span></h1><p class="lede">${DIRS.length} pages of free and open stand-ins for paid AI products, courses and study tools.</p></div>
+  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#home">${SITE}</a> / all</p>
+    <h1 class="sm">Everything free <span class="num">(${ALL.length})</span></h1><p class="lede">${DIRS.length} pages of free and open stand-ins for paid AI products, courses and study tools.</p></div>
     ${GROUPS.map(g=>`<div class="grp"><h3>${g.name}<span>${g.note}</span></h3>${dirLinks(g.ids)}</div>`).join("")}<div style="height:88px"></div></div>`;
 }
 function dirView(d){
@@ -141,7 +142,7 @@ function dirView(d){
   const tagsHere=Object.keys(TAGS).filter(t=>d.items.some(i=>i.t.includes(t)));
   const items=d.items.filter(i=>(filt.kind==="All"||i.k===filt.kind)&&(!filt.tag||i.t.includes(filt.tag)));
   const post=postFor(d);
-  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#directory">directory</a> / ${d.id}</p>
+  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#all">all</a> / ${d.id}</p>
     <h1 class="sm">${esc(d.title)} <span class="num">(${d.items.length})</span></h1><p class="lede">${esc(d.blurb)}</p>
     ${d.note?`<p style="color:var(--muted);font-size:14.5px;margin:10px 0 0;max-width:70ch">${esc(d.note)}</p>`:""}
     </div></div>
@@ -151,7 +152,7 @@ function dirView(d){
       <div class="acts"><button class="btn" type="button" data-copy="${esc(post)}" data-msg="Post copied">Copy post</button>
       <a class="btn" href="https://x.com/intent/post?text=${encodeURIComponent(post)}" target="_blank" rel="noopener">Open in X</a>
       <a class="btn" href="#tool-post">More variants</a></div></div>
-${d.id==="learn"?`<div class="map"><h2>Reading map</h2><p style="color:var(--muted);margin:0 0 14px">Five stages, in the order that works. Tap a title to open it.</p>${READING_MAP.map((s,n)=>`<div class="st2"><span>0${n+1}</span><div><h3>${s[0]}</h3><p style="margin:0;color:var(--muted);font-size:15px">${s[1]}</p><div class="chips">${s[2].map(t=>{const it=d.items.find(i=>i.n===t);return it?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(t)}</a>`:"";}).join("")}</div></div></div>`).join("")}</div>`:""}
+${d.id==="courses"?`<div class="map"><h2>Reading map</h2><p style="color:var(--muted);margin:0 0 14px">Five stages, in the order that works. Tap a title to open it.</p>${READING_MAP.map((s,n)=>`<div class="st2"><span>0${n+1}</span><div><h3>${s[0]}</h3><p style="margin:0;color:var(--muted);font-size:15px">${s[1]}</p><div class="chips">${s[2].map(t=>{const it=d.items.find(i=>i.n===t);return it?`<a href="${esc(it.u)}" target="_blank" rel="noopener">${esc(t)}</a>`:"";}).join("")}</div></div></div>`).join("")}</div>`:""}
     <div class="tools" role="group" aria-label="Filters">
       ${kinds.map(k=>`<button class="chip" type="button" data-kind="${esc(k)}" aria-pressed="${filt.kind===k}">${esc(k)}<small>${k==="All"?d.items.length:d.items.filter(i=>i.k===k).length}</small></button>`).join("")}
       <span class="gap"></span>${tagsHere.map(t=>`<button class="chip" type="button" data-tag="${t}" aria-pressed="${filt.tag===t}">${TAGS[t]}</button>`).join("")}</div>
@@ -187,13 +188,13 @@ function guideView(g){
     <nav class="toc" aria-label="On this page">${heads.length?`<h4>On this page</h4>${heads.map(h=>`<button type="button" data-jump="h-${h[0]}">${esc(h[1])}</button>`).join("")}`:""}</nav></div></div>`;
 }
 function pathsIndex(){
-  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#home">${SITE}</a> / learn</p><h1 class="sm">Learning paths</h1>
+  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#home">${SITE}</a> / paths</p><h1 class="sm">Learning paths</h1>
     <p class="lede">Ordered checklists built only from free material. Tick steps as you go. Progress is kept in this browser.</p></div>
     <div class="cols" style="margin:32px 0 88px">${PATHS.map(p=>{const n=p.steps.filter((s,i)=>done.has(p.id+":"+i)).length;return `<a class="tile" href="#path-${p.id}"><span class="meta">${esc(p.weeks)} / ${n} of ${p.steps.length} done</span><h3>${esc(p.title)}</h3><p>${esc(p.who)}</p></a>`;}).join("")}</div></div>`;
 }
 function pathView(p){
   const n=p.steps.filter((s,i)=>done.has(p.id+":"+i)).length;
-  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#learn-paths">learn</a> / ${p.id}</p><h1 class="sm">${esc(p.title)}</h1>
+  return `<div class="wrap"><div class="pagehead"><p class="crumb"><a href="#paths">paths</a> / ${p.id}</p><h1 class="sm">${esc(p.title)}</h1>
     <p class="lede">${esc(p.who)}</p><p class="dmeta" style="margin:14px 0 0">${esc(p.weeks)} / ${n} of ${p.steps.length} steps done</p>
     <div class="meter"><i style="width:${Math.round(n/p.steps.length*100)}%"></i></div></div>
     <div class="steps">${p.steps.map((s,i)=>{const id=p.id+":"+i,on=done.has(id);return `<div class="step ${on?"done":""}">
@@ -312,21 +313,21 @@ function aboutView(){
 }
 
 /* ---------- router ---------- */
-const KNOWN=new Set([...DIRS.map(d=>d.id),...GUIDES.map(g=>"guide-"+g.id),...PATHS.map(p=>"path-"+p.id),...TOOLS.map(t=>t.id),"home","directory","guides","learn-paths","tools","glossary","advertise","about","saved"]);
+const KNOWN=new Set([...DIRS.map(d=>d.id),...GUIDES.map(g=>"guide-"+g.id),...PATHS.map(p=>"path-"+p.id),...TOOLS.map(t=>t.id),"home","all","guides","paths","tools","glossary","advertise","about","saved"]);
 const seg0=location.pathname.replace(/^\/+|\/+$/g,"");
 /* Path mode: real URLs such as /tools when the site is served from a domain root. Hash mode is the fallback for file:// and embeds. */
-const PATHMODE=/^https?:$/.test(location.protocol)&&(seg0===""||KNOWN.has(seg0));
+const PATHMODE=/^https?:$/.test(location.protocol)&&(seg0===""||KNOWN.has(seg0)||seg0 in ALIASES);
 const cur=()=>PATHMODE?(location.pathname.replace(/^\/+|\/+$/g,"")||"home"):(location.hash||"#home").slice(1);
 const urlFor=id=>PATHMODE?(id==="home"?"/":"/"+id):"#"+id;
 function nav(){ filt={kind:"All",tag:null}; openId=null; $("#q").value=""; render(); scrollTo(0,0); }
 function render(){
   const q=$("#q").value.trim(), h=cur();
   const d=DIRS.find(x=>x.id===h), g=h.startsWith("guide-")&&GUIDES.find(x=>"guide-"+x.id===h), p=h.startsWith("path-")&&PATHS.find(x=>"path-"+x.id===h);
-  const V={directory,guides:guidesIndex,"learn-paths":pathsIndex,tools:toolsIndex,"tool-vram":toolVram,"tool-cost":toolCost,"tool-stack":toolStack,"tool-post":toolPost,glossary,saved:savedView,advertise:adView,about:aboutView};
+  const V={all:directory,guides:guidesIndex,paths:pathsIndex,tools:toolsIndex,"tool-vram":toolVram,"tool-cost":toolCost,"tool-stack":toolStack,"tool-post":toolPost,glossary,saved:savedView,advertise:adView,about:aboutView};
   $("#view").innerHTML = q?searchView(q):d?dirView(d):g?guideView(g):p?pathView(p):V[h]?V[h]():home();
   if($("#track")) setStage(STG.i);
   if(!q){ ({"tool-vram":calcVram,"tool-cost":calcCost,"tool-stack":calcStack,"tool-post":calcPost}[h]||(()=>{}))(); }
-  const sec=d||h==="directory"?"directory":g||h==="guides"?"guides":p||h==="learn-paths"?"learn-paths":h.startsWith("tool")?"tools":h;
+  const sec=d?(NAV.some(n=>n[0]===d.id)?d.id:"all"):g||h==="guides"?"guides":h.startsWith("tool")?"tools":h;
   $("#nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" ${sec===n[0]&&!q?'aria-current="page"':""}>${n[1]}</a>`).join("");
   $("#saved-link").textContent="Saved "+saved.size;
   if(PATHMODE) document.querySelectorAll('a[href^="#"]').forEach(a=>a.setAttribute("href",urlFor(a.getAttribute("href").slice(1)||"home")));
@@ -362,8 +363,10 @@ document.addEventListener("click",e=>{ if(!PATHMODE||e.defaultPrevented||e.butto
   const id=a.pathname.replace(/^\/+|\/+$/g,"")||"home"; if(!KNOWN.has(id)) return;
   e.preventDefault(); if(a.pathname!==location.pathname) history.pushState(null,"",a.pathname); nav(); });
 
+/* renamed pages keep working: /directory opens /all and so on */
+(function(){ const c=cur(); if(c in ALIASES){ try{ history.replaceState(null,"",urlFor(ALIASES[c])); }catch(e){ location.hash=ALIASES[c]; } } })();
 /* old links such as nopay.dev/#tools move to nopay.dev/tools */
-if(PATHMODE&&location.hash.length>1&&KNOWN.has(location.hash.slice(1))){ try{ history.replaceState(null,"",urlFor(location.hash.slice(1))); }catch(e){} }
+if(PATHMODE&&location.hash.length>1){ const hh=location.hash.slice(1), t=ALIASES[hh]||hh; if(KNOWN.has(t)){ try{ history.replaceState(null,"",urlFor(t)); }catch(e){} } }
 const [bn,...bt]=SITE.split(".");
 document.querySelectorAll("#brand,#brand2").forEach(b=>b.innerHTML=esc(bn)+(bt.length?`<i>.${esc(bt.join("."))}</i>`:""));
 $("#legal").textContent=`${SITE} is an independent directory. It is not affiliated with or endorsed by Anthropic, OpenAI, Google or any project linked here. Product names belong to their owners. Rows checked ${CHECKED}. Free tiers, licenses and model lists change, so read the project page before you rely on a row.`;
