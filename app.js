@@ -17,7 +17,7 @@ const TOOLS = [
   {id:"tool-stack", t:"Stack builder", d:"Answer three questions and get an agent, a model route and a runner."},
   {id:"tool-post", t:"Post writer", d:"Short post variants for any page on this site, ready to copy."}
 ];
-const NAV = [["claude-code","Claude Code"],["openai","OpenAI"],["opus","Opus"],["chatgpt","ChatGPT"],["midjourney","Midjourney"],["college","College"],["all","All free"],["guides","Guides"],["tools","Tools"]];
+const NAV = [["claude-code","Claude Code"],["openai","OpenAI"],["opus","Opus"],["chatgpt","ChatGPT"],["midjourney","Midjourney"],["college","College"],["all","All"],["guides","Guides"],["tools","Tools"]];
 const ALIASES = {directory:"all","learn-paths":"paths",university:"college",learn:"courses",image:"midjourney"};
 
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),1500); }
