@@ -312,8 +312,15 @@ function aboutView(){
 }
 
 /* ---------- router ---------- */
+const KNOWN=new Set([...DIRS.map(d=>d.id),...GUIDES.map(g=>"guide-"+g.id),...PATHS.map(p=>"path-"+p.id),...TOOLS.map(t=>t.id),"home","directory","guides","learn-paths","tools","glossary","advertise","about","saved"]);
+const seg0=location.pathname.replace(/^\/+|\/+$/g,"");
+/* Path mode: real URLs such as /tools when the site is served from a domain root. Hash mode is the fallback for file:// and embeds. */
+const PATHMODE=/^https?:$/.test(location.protocol)&&(seg0===""||KNOWN.has(seg0));
+const cur=()=>PATHMODE?(location.pathname.replace(/^\/+|\/+$/g,"")||"home"):(location.hash||"#home").slice(1);
+const urlFor=id=>PATHMODE?(id==="home"?"/":"/"+id):"#"+id;
+function nav(){ filt={kind:"All",tag:null}; openId=null; $("#q").value=""; render(); scrollTo(0,0); }
 function render(){
-  const q=$("#q").value.trim(), h=(location.hash||"#home").slice(1);
+  const q=$("#q").value.trim(), h=cur();
   const d=DIRS.find(x=>x.id===h), g=h.startsWith("guide-")&&GUIDES.find(x=>"guide-"+x.id===h), p=h.startsWith("path-")&&PATHS.find(x=>"path-"+x.id===h);
   const V={directory,guides:guidesIndex,"learn-paths":pathsIndex,tools:toolsIndex,"tool-vram":toolVram,"tool-cost":toolCost,"tool-stack":toolStack,"tool-post":toolPost,glossary,saved:savedView,advertise:adView,about:aboutView};
   $("#view").innerHTML = q?searchView(q):d?dirView(d):g?guideView(g):p?pathView(p):V[h]?V[h]():home();
@@ -322,13 +329,14 @@ function render(){
   const sec=d||h==="directory"?"directory":g||h==="guides"?"guides":p||h==="learn-paths"?"learn-paths":h.startsWith("tool")?"tools":h;
   $("#nav").innerHTML=NAV.map(n=>`<a href="#${n[0]}" ${sec===n[0]&&!q?'aria-current="page"':""}>${n[1]}</a>`).join("");
   $("#saved-link").textContent="Saved "+saved.size;
+  if(PATHMODE) document.querySelectorAll('a[href^="#"]').forEach(a=>a.setAttribute("href",urlFor(a.getAttribute("href").slice(1)||"home")));
 }
 $("#view").addEventListener("click",e=>{
   const b=e.target.closest("[data-open],[data-copy],[data-save],[data-kind],[data-tag],[data-jump],[data-st],[data-nav],[data-detail]"); if(!b) return;
   if(b.dataset.st!==undefined) return setStage(+b.dataset.st);
   if(b.dataset.nav!==undefined) return setStage(STG.i+(+b.dataset.nav));
   if(b.dataset.detail!==undefined){ const id=b.dataset.detail, dir=id.split("/")[0]; openId=id; filt={kind:"All",tag:null};
-    if(location.hash.slice(1)!==dir){ history.replaceState(null,"","#"+dir); }
+    if(cur()!==dir){ history.replaceState(null,"",urlFor(dir)); }
     render(); const r=document.querySelector(`[data-open="${CSS.escape(id)}"]`); if(r) r.scrollIntoView({block:"center"}); return; }
   if(b.dataset.copy!==undefined) return copy(b.dataset.copy,b.dataset.msg);
   if(b.dataset.jump!==undefined){ const el=document.getElementById(b.dataset.jump); if(el) el.scrollIntoView(); return; }
@@ -347,12 +355,15 @@ $("#view").addEventListener("input",e=>{
   if(id.startsWith("v-")) calcVram(); else if(id.startsWith("c-")) calcCost(); else if(n.startsWith("s-")) calcStack(); else if(id.startsWith("p-")) calcPost();
 });
 $("#q").addEventListener("input",()=>{ openId=null; render(); });
-addEventListener("hashchange",()=>{ filt={kind:"All",tag:null}; openId=null; $("#q").value=""; render(); scrollTo(0,0); });
+addEventListener("hashchange",()=>{ if(!PATHMODE) nav(); });
+addEventListener("popstate",()=>{ if(PATHMODE) nav(); });
+document.addEventListener("click",e=>{ if(!PATHMODE||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  const a=e.target.closest&&e.target.closest("a[href]"); if(!a||a.target||a.origin!==location.origin) return;
+  const id=a.pathname.replace(/^\/+|\/+$/g,"")||"home"; if(!KNOWN.has(id)) return;
+  e.preventDefault(); if(a.pathname!==location.pathname) history.pushState(null,"",a.pathname); nav(); });
 
-/* clean URLs: nopay.dev/claude-code opens the same view as #claude-code (see vercel.json) */
-(function(){ const seg=location.pathname.replace(/^\/+|\/+$/g,""); if(!seg||location.hash) return;
-  const known=new Set([...DIRS.map(d=>d.id),...GUIDES.map(g=>"guide-"+g.id),...PATHS.map(p=>"path-"+p.id),...TOOLS.map(t=>t.id),"directory","guides","learn-paths","tools","glossary","advertise","about","saved"]);
-  if(known.has(seg)){ try{ history.replaceState(null,"","/#"+seg); }catch(e){ location.hash=seg; } } })();
+/* old links such as nopay.dev/#tools move to nopay.dev/tools */
+if(PATHMODE&&location.hash.length>1&&KNOWN.has(location.hash.slice(1))){ try{ history.replaceState(null,"",urlFor(location.hash.slice(1))); }catch(e){} }
 const [bn,...bt]=SITE.split(".");
 document.querySelectorAll("#brand,#brand2").forEach(b=>b.innerHTML=esc(bn)+(bt.length?`<i>.${esc(bt.join("."))}</i>`:""));
 $("#legal").textContent=`${SITE} is an independent directory. It is not affiliated with or endorsed by Anthropic, OpenAI, Google or any project linked here. Product names belong to their owners. Rows checked ${CHECKED}. Free tiers, licenses and model lists change, so read the project page before you rely on a row.`;
