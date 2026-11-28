@@ -8,7 +8,8 @@ An independent directory of free and open stand-ins for paid AI tools, courses a
 - `data.js` all content: directories, guides, learning paths, glossary. Edit this to add rows.
 - `art.js` illustrations and book covers, drawn in code
 - `app.js` router (real paths such as `/claude-code`), 3D stage, tools
-- `vercel.json` sends clean URLs such as `/claude-code` to the app
+- `build.js` writes one HTML file per page. Run `node build.js` after editing `data.js` or `index.html`, then commit.
+- `vercel.json` clean URLs and a fallback to the app
 
 ## Deploy on Vercel
 
