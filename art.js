@@ -1,4 +1,4 @@
-/* zerobill illustrations: every card and book cover is drawn in code and varies per row. */
+/* nopay illustrations: every card and book cover is drawn in code and varies per row. */
 const CLOTH=[["#8f2d2a","#fff6e8","#e2b659"],["#1f3a5f","#f4f1ea","#8fbbe0"],["#254d3c","#f6f1e4","#cfdc8f"],["#c08a2b","#1b1509","#7c2622"],["#efe6d5","#1b1509","#d9622b"],["#2b2824","#f5efe6","#e07a43"],["#5b3a6b","#fbf1f6","#e8b6cd"],["#1d6b72","#f2fbf8","#f1d58c"],["#b5482a","#fff6e8","#f6dcb4"],["#dcd3c2","#1b1509","#1f3a5f"],["#3d4a2a","#f6f1e4","#e3c46b"],["#7a1f3d","#fff1f1","#f0b8a0"],["#243447","#eef4fa","#ffb86b"],["#e9dcc0","#1b1509","#2f6d5a"]];
 const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h;};
 const cloth=i=>CLOTH[hsh(i.n)%CLOTH.length];

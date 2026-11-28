@@ -1,4 +1,4 @@
-/* zerobill app: hash router and renderers. Content lives in data.js. */
+/* nopay app: hash router and renderers. Content lives in data.js. */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const store = {
@@ -349,7 +349,7 @@ $("#view").addEventListener("input",e=>{
 $("#q").addEventListener("input",()=>{ openId=null; render(); });
 addEventListener("hashchange",()=>{ filt={kind:"All",tag:null}; openId=null; $("#q").value=""; render(); scrollTo(0,0); });
 
-/* clean URLs: zerobill.dev/claude-code opens the same view as #claude-code (see vercel.json) */
+/* clean URLs: nopay.dev/claude-code opens the same view as #claude-code (see vercel.json) */
 (function(){ const seg=location.pathname.replace(/^\/+|\/+$/g,""); if(!seg||location.hash) return;
   const known=new Set([...DIRS.map(d=>d.id),...GUIDES.map(g=>"guide-"+g.id),...PATHS.map(p=>"path-"+p.id),...TOOLS.map(t=>t.id),"directory","guides","learn-paths","tools","glossary","advertise","about","saved"]);
   if(known.has(seg)){ try{ history.replaceState(null,"","/#"+seg); }catch(e){ location.hash=seg; } } })();

@@ -1,5 +1,5 @@
-/* zerobill content. Edit this file to add rows, guides and paths. */
-const SITE = "zerobill.dev";          // change the name and domain here
+/* nopay content. Edit this file to add rows, guides and paths. */
+const SITE = "nopay.dev";          // change the name and domain here
 const CHECKED = "28 November 2026";
 
 const TAGS = {oss:"Open source", free:"Free tier", local:"Runs local", key:"Bring a key"};

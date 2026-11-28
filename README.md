@@ -1,4 +1,4 @@
-# zerobill
+# nopay.dev
 
 An independent directory of free and open stand-ins for paid AI tools, courses and study tools. Static site, no build step.
 
@@ -14,7 +14,7 @@ An independent directory of free and open stand-ins for paid AI tools, courses a
 
 1. Import this repository in Vercel.
 2. Framework preset: Other. Build command: none. Output directory: `./`.
-3. Add your domain, then set `SITE` at the top of `data.js` to it.
+3. Add the domain nopay.dev in Vercel project settings.
 
 ## Run locally
 
